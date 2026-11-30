@@ -1,0 +1,53 @@
+# Atualiza os cartões do perfil GitHub
+name: Atualizar estatísticas do perfil
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v7
+
+      - name: Gerar cartões
+        uses: pedrocatalao/github-cool-readme@v1
+        with:
+          token: ${{ secrets.CARDS_TOKEN || github.token }}
+          output: ${{ runner.temp }}/cards
+
+      - name: Publicar cartões na branch cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! compgen -G "$RUNNER_TEMP/cards/*.svg" > /dev/null; then
+            echo "Nenhum cartão foi gerado."
+            exit 0
+          fi
+
+          git fetch --quiet origin cards:refs/remotes/origin/cards 2>/dev/null || true
+          git switch --orphan cards
+          cp "$RUNNER_TEMP"/cards/*.svg .
+          git add -- *.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m "Atualizar cartões do perfil"
+
+          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+            echo "Os cartões não mudaram."
+            exit 0
+          fi
+
+          git push --force origin cards
