@@ -1,0 +1,43 @@
+user: luanfsp
+
+show: [about, summary, languages, contributions, weekly, streaks, repos]
+
+count:
+  private: true
+  orgs: true
+
+look:
+  style: classic
+  color: github
+  animations: true
+  background: none
+  border: false
+
+cards:
+  summary:
+    ring: github
+  languages:
+    title: Linguagens mais utilizadas
+    count: 6
+    other: true
+  contributions:
+    title: Contribuições em projetos
+    count: 6
+    open: true
+  weekly:
+    title: Atividade semanal
+  streaks:
+    title: Sequência de contribuições
+  about:
+    title: Sobre
+    headline: "Olá, sou *Luan*"
+    lines:
+      - "Tecnologia, infraestrutura e automação."
+      - "Linux, redes, containers e desenvolvimento."
+    facts:
+      Foco: "Infraestrutura e self-hosting"
+      Plataforma: "Linux"
+      Comunidade: "@luanfsp"
+  repos:
+    title: Repositórios em destaque
+    count: 6
