@@ -11,7 +11,7 @@ look:
   color: github
   animations: true
   background: none
-  border: false
+  border: true
 
 cards:
   summary:
