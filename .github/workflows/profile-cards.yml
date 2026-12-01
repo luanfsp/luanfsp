@@ -77,7 +77,7 @@ jobs:
                   raise SystemExit(f"Bloco de estilos não encontrado em {path.name}")
 
               if "card-border-reveal" not in text:
-                  text = text[:style_end] + animation_css + "\\n" + text[style_end:]
+                  text = text[:style_end] + animation_css + text[style_end:]
 
               start = text.find(needle)
               if start < 0:
