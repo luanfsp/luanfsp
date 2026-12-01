@@ -2,6 +2,11 @@
 name: Atualizar estatísticas do perfil
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'cool-readme.yml'
+      - '.github/workflows/profile-cards.yml'
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
@@ -28,8 +33,6 @@ jobs:
           output: ${{ runner.temp }}/cards
 
       - name: Publicar cartões na branch cards
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if ! compgen -G "$RUNNER_TEMP/cards/*.svg" > /dev/null; then
@@ -37,7 +40,7 @@ jobs:
             exit 0
           fi
 
-          git fetch --quiet origin cards:refs/remotes/origin/cards 2>/dev/null || true
+          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true
           git switch --orphan cards
           cp "$RUNNER_TEMP"/cards/*.svg .
           git add -- *.svg
