@@ -32,6 +32,40 @@ jobs:
           token: ${{ secrets.CARDS_TOKEN || github.token }}
           output: ${{ runner.temp }}/cards
 
+      - name: Reforçar bordas dos cartões
+        env:
+          CARDS_DIR: ${{ runner.temp }}/cards
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          cards_dir = Path(os.environ["CARDS_DIR"])
+          files = sorted(cards_dir.glob("*.svg"))
+          if not files:
+              raise SystemExit("Nenhum SVG encontrado para ajustar.")
+
+          pattern = re.compile(
+              r'(<rect x="0\\.5" y="0\\.5" width="399" height="194" rx="6" fill="none" stroke=")[^"]+("/>)'
+          )
+
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              color = "#8b949e" if path.stem.endswith("-dark") else "#8c959f"
+              updated, count = pattern.subn(
+                  rf'\\g<1>{color}\\g<2>'.replace('/>', ' stroke-width="2.25"/>'),
+                  text,
+                  count=1,
+              )
+              if count != 1:
+                  raise SystemExit(f"Não foi possível localizar a borda externa em {path.name}")
+              path.write_text(updated, encoding="utf-8")
+              print(f"Borda reforçada: {path.name} ({color}, 2.25 px)")
+
+          print(f"{len(files)} cartões ajustados.")
+          PY
+
       - name: Publicar cartões na branch cards
         run: |
           set -euo pipefail
