@@ -20,10 +20,13 @@ cards:
     title: Linguagens mais utilizadas
     count: 6
     other: true
+    hide: []
   contributions:
     title: Contribuições em projetos
     count: 6
     open: true
+    pin: []
+    hide: []
   weekly:
     title: Atividade semanal
   streaks:
@@ -41,3 +44,4 @@ cards:
   repos:
     title: Repositórios em destaque
     count: 6
+    hide: []
