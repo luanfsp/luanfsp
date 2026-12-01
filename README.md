@@ -50,7 +50,7 @@ Também exploro desenvolvimento web, ferramentas open source e produção de con
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/summary-dark.svg">
     <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/summary-light.svg" width="400" alt="Resumo das estatísticas do GitHub">
-  </picture>
+  </picture>&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/languages-dark.svg">
     <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/languages-light.svg" width="400" alt="Linguagens mais utilizadas">
@@ -61,7 +61,7 @@ Também exploro desenvolvimento web, ferramentas open source e produção de con
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/contributions-dark.svg">
     <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/contributions-light.svg" width="400" alt="Contribuições em projetos">
-  </picture>
+  </picture>&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/weekly-dark.svg">
     <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/weekly-light.svg" width="400" alt="Ritmo semanal de contribuições">
@@ -72,7 +72,7 @@ Também exploro desenvolvimento web, ferramentas open source e produção de con
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/streaks-dark.svg">
     <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/streaks-light.svg" width="400" alt="Sequências de contribuições">
-  </picture>
+  </picture>&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/repos-dark.svg">
     <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/repos-light.svg" width="400" alt="Repositórios em destaque">
