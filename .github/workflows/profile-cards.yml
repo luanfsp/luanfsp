@@ -46,21 +46,31 @@ jobs:
           if not files:
               raise SystemExit("Nenhum SVG encontrado para ajustar.")
 
-          pattern = re.compile(
-              r'(<rect x="0\\.5" y="0\\.5" width="399" height="194" rx="6" fill="none" stroke=")[^"]+("/>)'
-          )
+          needle = '<rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="'
 
           for path in files:
               text = path.read_text(encoding="utf-8")
+              start = text.find(needle)
+              if start < 0:
+                  raise SystemExit(f"Borda externa não encontrada em {path.name}")
+
+              end = text.find("/>", start)
+              if end < 0:
+                  raise SystemExit(f"Elemento de borda incompleto em {path.name}")
+
+              rect = text[start:end + 2]
               color = "#8b949e" if path.stem.endswith("-dark") else "#8c959f"
-              updated, count = pattern.subn(
-                  rf'\\g<1>{color}\\g<2>'.replace('/>', ' stroke-width="2.25"/>'),
-                  text,
-                  count=1,
-              )
-              if count != 1:
-                  raise SystemExit(f"Não foi possível localizar a borda externa em {path.name}")
-              path.write_text(updated, encoding="utf-8")
+              rect, changed = re.subn(r'stroke="[^"]+"', f'stroke="{color}"', rect, count=1)
+              if changed != 1:
+                  raise SystemExit(f"Não foi possível ajustar a cor da borda em {path.name}")
+
+              if "stroke-width=" in rect:
+                  rect = re.sub(r'stroke-width="[^"]+"', 'stroke-width="2.25"', rect, count=1)
+              else:
+                  rect = rect[:-2] + ' stroke-width="2.25"/>'
+
+              text = text[:start] + rect + text[end + 2:]
+              path.write_text(text, encoding="utf-8")
               print(f"Borda reforçada: {path.name} ({color}, 2.25 px)")
 
           print(f"{len(files)} cartões ajustados.")
@@ -81,7 +91,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit --quiet -m "Atualizar cartões do perfil"
-
+          
           if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
             echo "Os cartões não mudaram."
             exit 0
