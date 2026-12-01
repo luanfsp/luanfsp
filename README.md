@@ -41,41 +41,41 @@ Também exploro desenvolvimento web, ferramentas open source e produção de con
 <!-- CARDS:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/about-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/about-light.svg" width="400" alt="Sobre mim no GitHub">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/about-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/about-light.svg?v=4" width="400" alt="Sobre mim no GitHub">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/summary-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/summary-light.svg" width="400" alt="Resumo das estatísticas do GitHub">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/summary-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/summary-light.svg?v=4" width="400" alt="Resumo das estatísticas do GitHub">
   </picture>&nbsp;&nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/languages-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/languages-light.svg" width="400" alt="Linguagens mais utilizadas">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/languages-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/languages-light.svg?v=4" width="400" alt="Linguagens mais utilizadas">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/contributions-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/contributions-light.svg" width="400" alt="Contribuições em projetos">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/contributions-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/contributions-light.svg?v=4" width="400" alt="Contribuições em projetos">
   </picture>&nbsp;&nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/weekly-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/weekly-light.svg" width="400" alt="Ritmo semanal de contribuições">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/weekly-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/weekly-light.svg?v=4" width="400" alt="Ritmo semanal de contribuições">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/streaks-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/streaks-light.svg" width="400" alt="Sequências de contribuições">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/streaks-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/streaks-light.svg?v=4" width="400" alt="Sequências de contribuições">
   </picture>&nbsp;&nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/repos-dark.svg">
-    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/repos-light.svg" width="400" alt="Repositórios em destaque">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/repos-dark.svg?v=4">
+    <img src="https://raw.githubusercontent.com/luanfsp/luanfsp/cards/repos-light.svg?v=4" width="400" alt="Repositórios em destaque">
   </picture>
 </p>
 <!-- CARDS:END -->
